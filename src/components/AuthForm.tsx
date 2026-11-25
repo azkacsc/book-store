@@ -109,7 +109,7 @@ export default function AuthForm() {
         <button
           type="submit"
           disabled={pending}
-          className="mt-2 w-full rounded-xl bg-[#7c3aed] py-3 text-sm font-semibold text-white shadow-lg shadow-purple-600/25 transition hover:bg-[#6d28d9] disabled:cursor-not-allowed disabled:opacity-60"
+          className="mt-2 w-full rounded-xl bg-[#7c3aed] py-3 text-sm font-semibold text-white transition hover:bg-[#6d28d9] disabled:cursor-not-allowed disabled:opacity-60"
         >
           {pending ? "Working…" : "Sign In"}
         </button>

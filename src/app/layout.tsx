@@ -25,6 +25,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <body
+        suppressHydrationWarning
         className={`${geistSans.variable} ${geistMono.variable} min-h-screen bg-[#08080a] text-zinc-100 antialiased`}
       >
         {/* Slot Header / Navbar nanti diselipkan di atas {children} */}
