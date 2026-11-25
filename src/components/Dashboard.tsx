@@ -124,43 +124,29 @@ export default function Dashboard({ books, apiError }: DashboardProps) {
           </div>
 
           {/* 2. Middle-Left Book Card */}
-          <div className="flex flex-1 flex-col justify-between rounded-3xl bg-[#131316] p-5 transition-colors hover:bg-[#17171b] lg:min-h-0">
-            <div className="flex items-center gap-2">
-              <span className="h-1.5 w-6 rounded-full bg-[#f59e0b]" />
-              <span className="h-1.5 w-3 rounded-full bg-[#24242a]" />
-            </div>
-
-            <div className="space-y-1.5">
-              <Link
-                href={slot2LeftMid ? `/books/${slot2LeftMid.id}` : "/dashboard"}
-                className="block"
-              >
-                <h3 className="line-clamp-1 text-base font-bold text-[#f4f3ef] hover:underline xl:text-lg">
-                  {slot2LeftMid ? slot2LeftMid.nama_barang : "Catalog Shelf"}
+          <div className="relative flex-1 lg:min-h-0">
+            {slot2LeftMid ? (
+              <BookCard book={slot2LeftMid} variant="featured" />
+            ) : (
+              <div className="flex h-full flex-col justify-end rounded-3xl bg-[#131316] p-5">
+                <h3 className="text-sm font-bold text-[#f4f3ef]">
+                  Catalog Shelf
                 </h3>
-              </Link>
-              <div className="flex items-end justify-between gap-3">
-                <div className="min-w-0 space-y-1">
-                  <StarRatingRow rating={slot2LeftMid?.rating} compact />
-                  <p className="truncate text-xs text-zinc-400">
-                    {slot2LeftMid?.author || "Store Edition"}
-                  </p>
-                </div>
-                {slot2LeftMid && (
-                  <button
-                    type="button"
-                    onClick={() => toggleSaveBook(slot2LeftMid.id)}
-                    className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
-                      savedIds.includes(slot2LeftMid.id)
-                        ? "bg-[#7c3aed] text-white"
-                        : "bg-[#f4f3ef] text-zinc-950 hover:bg-white"
-                    }`}
-                  >
-                    {savedIds.includes(slot2LeftMid.id) ? "Added" : "+ Add"}
-                  </button>
-                )}
               </div>
-            </div>
+            )}
+            {slot2LeftMid && (
+              <button
+                type="button"
+                onClick={() => toggleSaveBook(slot2LeftMid.id)}
+                className={`absolute right-4 top-4 z-10 rounded-full px-3.5 py-1.5 text-xs font-semibold shadow-lg transition ${
+                  savedIds.includes(slot2LeftMid.id)
+                    ? "bg-[#7c3aed] text-white"
+                    : "bg-[#f4f3ef] text-zinc-950 hover:bg-white"
+                }`}
+              >
+                {savedIds.includes(slot2LeftMid.id) ? "Added" : "+ Add"}
+              </button>
+            )}
           </div>
 
           {/* 3. Bottom-Left Editorial Quote Card */}
@@ -278,51 +264,56 @@ export default function Dashboard({ books, apiError }: DashboardProps) {
             {/* Sub-Column A */}
             <div className="flex flex-col gap-4 lg:min-h-0">
               {/* Top-Left Center Card */}
-              <div className="flex flex-[0.85] flex-col justify-between rounded-3xl bg-[#131316] p-5 transition-colors hover:bg-[#17171b] lg:min-h-0">
-                <div className="flex items-center gap-2">
-                  <span className="h-1.5 w-6 rounded-full bg-[#7c3aed]" />
-                  <span className="h-1.5 w-3 rounded-full bg-[#24242a]" />
-                </div>
-
-                <div className="space-y-1.5">
-                  <Link
-                    href={
-                      slot3CenterTop ? `/books/${slot3CenterTop.id}` : "/dashboard"
-                    }
-                    className="block"
-                  >
-                    <h3 className="line-clamp-1 text-base font-bold text-[#f4f3ef] hover:underline xl:text-lg">
-                      {slot3CenterTop ? slot3CenterTop.nama_barang : "Featured"}
-                    </h3>
-                  </Link>
-                  <div className="flex items-end justify-between gap-3">
-                    <div className="min-w-0 space-y-1">
-                      <StarRatingRow rating={slot3CenterTop?.rating} compact />
-                      <p className="truncate text-xs text-zinc-400">
-                        {slot3CenterTop?.author || "Store Edition"}
-                      </p>
-                    </div>
-                    {slot3CenterTop && (
-                      <button
-                        type="button"
-                        onClick={() => toggleSaveBook(slot3CenterTop.id)}
-                        className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
-                          savedIds.includes(slot3CenterTop.id)
-                            ? "bg-[#7c3aed] text-white"
-                            : "bg-[#f4f3ef] text-zinc-950 hover:bg-white"
-                        }`}
-                      >
-                        {savedIds.includes(slot3CenterTop.id)
-                          ? "Added"
-                          : "+ Add"}
-                      </button>
+              <div className="relative flex-[1] overflow-hidden rounded-3xl bg-[#131316] lg:min-h-0">
+                {slot3CenterTop ? (
+                  <>
+                    {slot3CenterTop.coverUrl && (
+                      <img
+                        src={slot3CenterTop.coverUrl}
+                        alt={slot3CenterTop.nama_barang}
+                        className="absolute inset-0 h-full w-full object-cover"
+                      />
                     )}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/10" />
+                    <Link
+                      href={`/books/${slot3CenterTop.id}`}
+                      className="relative z-10 flex h-full flex-col justify-end p-5"
+                    >
+                      <h3 className="line-clamp-1 text-sm font-bold text-[#f4f3ef] xl:text-base">
+                        {slot3CenterTop.nama_barang}
+                      </h3>
+                      <div className="mt-1">
+                        <StarRatingRow rating={slot3CenterTop.rating} compact />
+                      </div>
+                      <p className="mt-0.5 line-clamp-1 text-xs text-zinc-300">
+                        {slot3CenterTop.author || "Store Edition"}
+                      </p>
+                    </Link>
+                  </>
+                ) : (
+                  <div className="flex h-full flex-col justify-end p-5">
+                    <h3 className="text-sm font-bold text-[#f4f3ef]">
+                      Featured
+                    </h3>
                   </div>
-                </div>
+                )}
+                {slot3CenterTop && (
+                  <button
+                    type="button"
+                    onClick={() => toggleSaveBook(slot3CenterTop.id)}
+                    className={`absolute right-4 top-4 z-20 rounded-full px-3.5 py-1.5 text-xs font-semibold shadow-lg transition ${
+                      savedIds.includes(slot3CenterTop.id)
+                        ? "bg-[#7c3aed] text-white"
+                        : "bg-[#f4f3ef] text-zinc-950 hover:bg-white"
+                    }`}
+                  >
+                    {savedIds.includes(slot3CenterTop.id) ? "Added" : "+ Add"}
+                  </button>
+                )}
               </div>
 
               {/* Bottom-Left Center BookCard */}
-              <div className="flex-[1.15] lg:min-h-0">
+              <div className="flex-[2] lg:min-h-0">
                 {slot4CenterBottom ? (
                   <BookCard book={slot4CenterBottom} variant="compact" />
                 ) : (
@@ -339,42 +330,9 @@ export default function Dashboard({ books, apiError }: DashboardProps) {
             <div className="flex flex-col gap-4 lg:min-h-0">
               {/* Top-Right Center Spotlight Card */}
               {slot5Spotlight ? (
-                <Link
-                  href={`/books/${slot5Spotlight.id}`}
-                  className="group flex flex-[1.35] flex-col justify-between rounded-3xl bg-[#131316] p-5 transition-colors hover:bg-[#17171b] lg:min-h-0"
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <span className="h-1.5 w-6 rounded-full bg-[#10b981]" />
-                      <span className="h-1.5 w-3 rounded-full bg-[#24242a]" />
-                    </div>
-                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#1b1b20] text-zinc-400 transition group-hover:bg-[#24242b] group-hover:text-[#f4f3ef]">
-                      <svg
-                        className="h-3.5 w-3.5"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          d="M7 17 17 7M7 7h10v10"
-                        />
-                      </svg>
-                    </span>
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <h3 className="line-clamp-2 text-base font-bold leading-snug text-[#f4f3ef] xl:text-lg">
-                      {slot5Spotlight.nama_barang}
-                    </h3>
-                    <StarRatingRow rating={slot5Spotlight.rating} />
-                    <p className="line-clamp-1 text-xs text-zinc-400">
-                      {slot5Spotlight.author || "Store Edition"}
-                    </p>
-                  </div>
-                </Link>
+                <div className="flex-[1.35] lg:min-h-0">
+                  <BookCard book={slot5Spotlight} variant="featured" />
+                </div>
               ) : (
                 <div className="flex flex-[1.35] flex-col justify-end rounded-3xl bg-[#131316] p-5 lg:min-h-0">
                   <h3 className="text-base font-bold text-[#f4f3ef]">
@@ -384,42 +342,52 @@ export default function Dashboard({ books, apiError }: DashboardProps) {
               )}
 
               {/* Bottom-Right Center Card */}
-              <div className="flex flex-[0.65] flex-col justify-end rounded-3xl bg-[#131316] p-5 transition-colors hover:bg-[#17171b] lg:min-h-0">
-                <div className="flex items-end justify-between gap-3">
-                  <Link
-                    href={
-                      slot6BottomRight
-                        ? `/books/${slot6BottomRight.id}`
-                        : "/dashboard"
-                    }
-                    className="min-w-0 flex-1 space-y-1"
-                  >
-                    <h3 className="truncate text-base font-bold text-[#f4f3ef] hover:underline">
-                      {slot6BottomRight
-                        ? slot6BottomRight.nama_barang
-                        : "Store Edition"}
-                    </h3>
-                    <StarRatingRow rating={slot6BottomRight?.rating} compact />
-                    <p className="truncate text-xs text-zinc-400">
-                      {slot6BottomRight?.author || "Store Edition"}
-                    </p>
-                  </Link>
-                  {slot6BottomRight && (
-                    <button
-                      type="button"
-                      onClick={() => toggleSaveBook(slot6BottomRight.id)}
-                      className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
-                        savedIds.includes(slot6BottomRight.id)
-                          ? "bg-[#7c3aed] text-white"
-                          : "bg-[#f4f3ef] text-zinc-950 hover:bg-white"
-                      }`}
+              <div className="relative flex-[0.65] overflow-hidden rounded-3xl bg-[#131316] lg:min-h-0">
+                {slot6BottomRight ? (
+                  <>
+                    {slot6BottomRight.coverUrl && (
+                      <img
+                        src={slot6BottomRight.coverUrl}
+                        alt={slot6BottomRight.nama_barang}
+                        className="absolute inset-0 h-full w-full object-cover"
+                      />
+                    )}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/10" />
+                    <Link
+                      href={`/books/${slot6BottomRight.id}`}
+                      className="relative z-10 flex h-full flex-col justify-end p-5"
                     >
-                      {savedIds.includes(slot6BottomRight.id)
-                        ? "Added"
-                        : "+ Add"}
-                    </button>
-                  )}
-                </div>
+                      <h3 className="line-clamp-1 text-sm font-bold text-[#f4f3ef] xl:text-base">
+                        {slot6BottomRight.nama_barang}
+                      </h3>
+                      <div className="mt-1">
+                        <StarRatingRow rating={slot6BottomRight.rating} compact />
+                      </div>
+                      <p className="mt-0.5 line-clamp-1 text-xs text-zinc-300">
+                        {slot6BottomRight.author || "Store Edition"}
+                      </p>
+                    </Link>
+                  </>
+                ) : (
+                  <div className="flex h-full flex-col justify-end p-5">
+                    <h3 className="text-sm font-bold text-[#f4f3ef]">
+                      Store Edition
+                    </h3>
+                  </div>
+                )}
+                {slot6BottomRight && (
+                  <button
+                    type="button"
+                    onClick={() => toggleSaveBook(slot6BottomRight.id)}
+                    className={`absolute right-4 top-4 z-20 rounded-full px-3.5 py-1.5 text-xs font-semibold shadow-lg transition ${
+                      savedIds.includes(slot6BottomRight.id)
+                        ? "bg-[#7c3aed] text-white"
+                        : "bg-[#f4f3ef] text-zinc-950 hover:bg-white"
+                    }`}
+                  >
+                    {savedIds.includes(slot6BottomRight.id) ? "Added" : "+ Add"}
+                  </button>
+                )}
               </div>
             </div>
           </div>
